@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spinner selction</title>
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    <style>
+      @keyframes spinner {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+      .spinner {
+        background: conic-gradient(
+          #f4c542 0deg 45deg,
+          #d12e2e 45deg 90deg,
+          #f4c542 90deg 135deg,
+          #d12e2e 135deg 180deg,
+          #f4c542 180deg 225deg,
+          #d12e2e 225deg 270deg,
+          #f4c542 270deg 315deg,
+          #d12e2e 315deg 360deg
+        );
+        /* animation: spinner 1s linear infinite; */
+      }
+
+      .center-text {
+        background: #000;
+        color: #fff;
+        border-radius: 100%;
+        width: 20%;
+        font-size: 20px;
+        cursor: pointer;
+      }
+      .label {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform-origin: center center;
+        font-weight: bold;
+        color: white;
+        font-size: 12px;
+        text-shadow: 1px 1px 3px black;
+      }
+    </style>
+  </head>
+
+  <body>
+    <main>
+      <center>
+        <h1>Spinner Prize Bond Checker</h1>
+
+        <input type="file" id="excelFile" accept=".xlsx, .xls" />
+        <div
+          class="popUp"
+          id="popUp"
+          style="
+            background-color: #d12e2e;
+            display: none;
+            flex-direction: column;
+          "
+        >
+          <h2>PRIZE BOND Winner</h2>
+          <h1 id="winnerName">WINNER NAME</h1>
+        </div>
+        <div
+          id="spinner"
+          class="spinner"
+          style="
+            position: relative;
+            border-radius: 50%;
+            height: 13rem;
+            width: 13rem;
+            border: 5px solid brown;
+          "
+        >
+          <div
+            id="output8"
+            class="label"
+            style="
+              transform: rotate(22.5deg) translateY(20px) translateX(-90px)
+                rotate(-22.5deg);
+            "
+          >
+            100
+          </div>
+          <div
+            id="output1"
+            class="label"
+            style="
+              transform: rotate(67.5deg) translateY(20px) translateX(-90px)
+                rotate(-67.5deg);
+            "
+          >
+            200
+          </div>
+          <div
+            id="output2"
+            class="label"
+            style="
+              transform: rotate(112.5deg) translateY(20px) translateX(-90px)
+                rotate(-112.5deg);
+            "
+          >
+            300
+          </div>
+          <div
+            id="output3"
+            class="label"
+            style="
+              transform: rotate(157.5deg) translateY(20px) translateX(-90px)
+                rotate(-157.5deg);
+            "
+          >
+            400
+          </div>
+          <div
+            id="output4"
+            class="label"
+            style="
+              transform: rotate(202.5deg) translateY(20px) translateX(-90px)
+                rotate(-202.5deg);
+            "
+          >
+            500
+          </div>
+          <div
+            id="output5"
+            class="label"
+            style="
+              transform: rotate(247.5deg) translateY(20px) translateX(-90px)
+                rotate(-247.5deg);
+            "
+          >
+            600
+          </div>
+          <div
+            id="output6"
+            class="label"
+            style="
+              transform: rotate(292.5deg) translateY(20px) translateX(-90px)
+                rotate(-292.5deg);
+            "
+          >
+            700
+          </div>
+          <div
+            id="output7"
+            class="label"
+            style="
+              transform: rotate(337.5deg) translateY(20px) translateX(-90px)
+                rotate(-337.5deg);
+            "
+          >
+            800
+          </div>
+        </div>
+        <div class="center-text" id="spin">spin</div>
+      </center>
+    </main>
+    <script>
+      const move = document.getElementById("spinner");
+      const excel = document.getElementById("excelFile");
+      const output1 = document.getElementById("output1");
+      const output2 = document.getElementById("output2");
+      const output3 = document.getElementById("output3");
+      const output4 = document.getElementById("output4");
+      const output5 = document.getElementById("output5");
+      const output6 = document.getElementById("output6");
+      const output7 = document.getElementById("output7");
+      const output8 = document.getElementById("output8");
+      const spin = document.getElementById("spin");
+      const popUp = document.getElementById("popUp");
+      const winnerName = document.getElementById("winnerName");
+      const jsondata = "";
+
+      excel.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        console.log(file);
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const data = e.target.result;
+          console.log(data);
+
+          const workbook = XLSX.read(data, { type: "array" });
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(sheet);
+
+          //   const jsondata = JSON.stringify(json, "Employee", 2);
+          const outputs = [
+            output1,
+            output2,
+            output3,
+            output4,
+            output5,
+            output6,
+            output7,
+            output8,
+          ];
+          let remaining = [...json];
+          remaining.forEach((element, index) => {
+            if (outputs[index]) {
+              outputs[index].textContent = element.Employee;
+              console.log((outputs[index].textContent = element.Employee));
+            }
+          });
+
+          spin.addEventListener(
+            "click",
+            () => {
+                move.style.animation="none";
+                move.offsetHeight;
+move.style.animation = "spinner 1s ease-out forwards";
+              const random = remaining.sort(() => 0.5 - Math.random());
+              const randonName = remaining[random];
+              
+             
+
+             
+                if (remaining.length === 0) {
+                  console.log("list is completed");
+                }
+                if (random.length > 0) {
+                  const nameRandom = random[0].Employee;
+                  const st = (popUp.style.display = "flex");
+
+                  const win = (winnerName.textContent = nameRandom);
+
+                  remaining.splice(random, 1);
+                  outputs.forEach((el, i) => {
+                    if (nameRandom == el.textContent) {
+                       
+                      el.remove();
+                    }
+                  });
+                  console.log(nameRandom);
+                } else {
+                  winnerName.textContent = "list is complete";
+                  move.style.animation = "";
+                }
+              });
+            
+
+          //     output1.textContent=json[0].Employee
+          //     output2.textContent=json[1].Employee
+          //     output3.textContent=json[2].Employee
+          //     output4.textContent=json[3].Employee
+          //     output5.textContent=json[4].Employee
+          //     output6.textContent=json[5].Employee
+          //     output7.textContent=json[6].Employee
+          //     output8.textContent=json[7].Employee
+
+          console.log(jsondata);
+        };
+        reader.readAsArrayBuffer(file);
+      });
+      spin.addEventListener("click",()=>{
+          move.style.animation = "spinner 1s ease-out forwards";
+      })
+    </script>
+  </body>
+</html>
